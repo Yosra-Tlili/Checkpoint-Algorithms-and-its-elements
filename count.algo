@@ -1,0 +1,62 @@
+ALGORITHM count
+VAR
+    countChars :INTEGER;
+    countWords :INTEGER;
+    countVowels :INTEGER;
+    lengthSentence :INTEGER;
+    ch:CHAR;
+    space:CHAR;
+    firstInput : BOOLEAN;
+BEGIN
+
+    countChars := 0;
+    countWords := 0;
+    countVowels := 0;
+    lengthSentence := 0;
+    space := "x";
+    firstInput := TRUE;
+
+    Write("Enter your sentence character by character, assuming that words are separating with a single space and end with a point:")
+
+REPEAT
+
+    Read(ch)
+    IF firstInput AND (ch = " " OR ch = ".")  THEN
+         Write("First character cannot be a space or period. Try again.")
+    ELSE
+        firstInput := FALSE 
+    
+        IF ((ch <> " ") AND (ch<>".")) THEN
+            countChars := countChars + 1
+        END_IF
+
+        IF ((ch = "a") OR (ch = "e") OR (ch = "i") OR (ch = "o") OR (ch = "u") OR (ch = "A") OR (ch = "E") OR (ch = "I") OR (ch = "O") OR (ch = "U")) THEN
+            countVowels := countVowels + 1
+        END_IF
+
+        IF ((ch = " ") AND (space<>" ")) THEN
+            countWords := countWords + 1
+        END_IF
+
+        IF ((ch == " ") AND (space == " ")) THEN
+            Write("You entered more than one space")
+        END_IF
+        IF (ch<>".") THEN
+            lengthSentence := lengthSentence + 1
+        END_IF
+
+    space :=ch
+    END_IF
+
+UNTIL (ch == ".")
+
+    IF space <> " " THEN  
+        countWords := countWords + 1
+    END_IF
+
+    Write("The number of Characters (without space) is:", countChars);
+    Write("The number of words is:", countWords);
+    Write("The number of Vowels is:", countVowels);
+    Write("The length of sentence is:", lengthSentence);
+   
+END
